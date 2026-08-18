@@ -1,0 +1,420 @@
+/* ============================================================
+   TODOLIFEPERÚ — STYLES
+   Mobile-first. Variables primero, luego cada bloque en el
+   mismo orden en que aparece en el HTML.
+   ============================================================ */
+
+:root{
+  /* Colores de marca */
+  --purple-deep: #4C1D7A;
+  --purple-mid:  #6B2FA5;
+  --orange:      #F5941E;
+  --whatsapp:    #25D366;
+
+  /* Colores de superficie — modo claro (default) */
+  --bg:          #FAF8FC;
+  --surface:     #FFFFFF;
+  --ink:         #221B2E;
+  --ink-soft:    #6B6475;
+  --border:      #EDE7F3;
+  --shadow:      0 6px 20px rgba(76, 29, 122, 0.10);
+
+  /* Tipografía */
+  --font-display: 'Poppins', sans-serif;
+  --font-body:    'Inter', sans-serif;
+
+  /* Layout */
+  --header-h:    64px;
+  --radius:      16px;
+  --gap:         12px;
+
+  color-scheme: light;
+}
+
+/* Modo oscuro */
+[data-theme="dark"]{
+  --bg:        #17101F;
+  --surface:   #241A31;
+  --ink:       #F3ECFA;
+  --ink-soft:  #B6ABC6;
+  --border:    #362747;
+  --shadow:    0 6px 20px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+*, *::before, *::after{
+  box-sizing: border-box;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+img{
+  max-width: 100%;
+  display: block;
+}
+
+button{
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.header{
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--purple-deep);
+  box-shadow: var(--shadow);
+}
+
+.header-inner{
+  height: var(--header-h);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-tools{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn{
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible{
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.icon-btn:focus-visible{
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* Toggle de tema: mostramos sol u luna según data-theme */
+.icon-moon{ display: none; }
+[data-theme="dark"] .icon-sun{ display: none; }
+[data-theme="dark"] .icon-moon{ display: block; }
+
+.brand{
+  text-decoration: none;
+  line-height: 1;
+}
+
+.brand-name{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #FFFFFF;
+  letter-spacing: 0.01em;
+}
+
+.brand-name strong{
+  font-weight: 800;
+}
+
+.brand-accent{
+  color: var(--orange);
+  font-weight: 800;
+}
+
+/* Barra de búsqueda desplegable */
+.search-bar{
+  max-height: 0;
+  overflow: hidden;
+  background: var(--purple-mid);
+  transition: max-height 0.28s ease;
+}
+
+.search-bar.is-open{
+  max-height: 220px;
+}
+
+.search-input{
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  display: block;
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.search-input::placeholder{
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.search-input:focus{
+  outline: none;
+}
+
+.search-results{
+  max-width: 720px;
+  margin: 0 auto;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.search-result-item{
+  padding: 10px 16px;
+  color: #FFFFFF;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.search-result-item:hover,
+.search-result-item:focus-visible{
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.search-empty{
+  padding: 10px 16px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.85rem;
+}
+
+/* ============================================================
+   INTRO
+   ============================================================ */
+
+.intro{
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 20px 8px;
+  text-align: center;
+}
+
+.intro h1{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 5vw, 1.9rem);
+  line-height: 1.25;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.intro p{
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* ============================================================
+   GRID — estilo Pinterest (masonry vía columnas)
+   ============================================================ */
+
+.grid{
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 12px 100px;
+
+  column-count: 2;
+  column-gap: var(--gap);
+}
+
+@media (min-width: 460px){
+  .grid{ column-count: 2; }
+}
+
+@media (min-width: 640px){
+  .grid{ column-count: 3; }
+}
+
+@media (min-width: 900px){
+  .grid{ max-width: 980px; column-count: 4; }
+}
+
+/* ============================================================
+   TARJETA DE PRODUCTO — con flip 3D portada/detalle
+   ============================================================ */
+
+.card{
+  break-inside: avoid;
+  margin-bottom: var(--gap);
+  perspective: 1200px;
+}
+
+.card-flip{
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius);
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: pointer;
+}
+
+.card.is-flipped .card-flip{
+  transform: rotateY(180deg);
+}
+
+.card-face{
+  backface-visibility: hidden;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.card-front{
+  position: relative;
+}
+
+.card-front img{
+  width: 100%;
+  height: auto;
+  background: #FFFFFF;
+}
+
+.card-name{
+  padding: 10px 12px 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--ink);
+  text-align: center;
+}
+
+.card-back{
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+.card-back img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Resalte temporal cuando el buscador encuentra el producto */
+.card.is-highlighted .card-face{
+  box-shadow: 0 0 0 3px var(--orange), var(--shadow);
+}
+
+/* Skeleton mientras carga la imagen */
+.card-front img,
+.card-back img{
+  transition: opacity 0.3s ease;
+}
+
+.img-loading{
+  opacity: 0;
+}
+
+.card-front{
+  background: linear-gradient(100deg, var(--border) 30%, var(--surface) 50%, var(--border) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+.card-front.img-ready{
+  animation: none;
+  background: var(--surface);
+}
+
+@keyframes shimmer{
+  0%{ background-position: 200% 0; }
+  100%{ background-position: -200% 0; }
+}
+
+/* ============================================================
+   BOTONES FLOTANTES
+   ============================================================ */
+
+.fab-whatsapp{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.45);
+  z-index: 30;
+  transition: transform 0.2s ease;
+}
+
+.fab-whatsapp:hover{
+  transform: scale(1.06);
+}
+
+.fab-top{
+  position: fixed;
+  right: 18px;
+  bottom: 86px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--purple-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  z-index: 30;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.fab-top.is-visible{
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   ACCESIBILIDAD / PREFERENCIAS
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  .card-flip{ transition: none; }
+  .card-front{ animation: none; }
+  .fab-top{ transition: none; }
+}
+
+:focus-visible{
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
