@@ -9,6 +9,9 @@ document.addEventListener('DOMContentLoaded', () => {
   renderGrid();
   initSearch();
   initScrollTop();
+  initOverlay();
+  initQrZoom();
+  initFooterYear();
 });
 
 /* ============================================================
@@ -60,30 +63,23 @@ function renderGrid(){
 
   const fragment = document.createDocumentFragment();
 
-  productos.forEach((producto, index) => {
+  productos.forEach((producto) => {
     const card = document.createElement('article');
     card.className = 'card';
     card.id = `producto-${slugify(producto.nombre)}`;
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', `Ver detalle de ${producto.nombre}`);
 
     card.innerHTML = `
-      <div class="card-flip" role="button" tabindex="0" aria-label="Ver detalle de ${producto.nombre}">
-        <div class="card-face card-front">
-          <img
-            src="${producto.portada}"
-            alt="${producto.nombre}"
-            loading="${index < 6 ? 'eager' : 'lazy'}"
-            class="img-loading"
-          >
-          <p class="card-name">${producto.nombre}</p>
-        </div>
-        <div class="card-face card-back">
-          <img
-            src="${producto.detalle}"
-            alt="Detalle de ${producto.nombre}, precio y beneficios"
-            loading="lazy"
-          >
-        </div>
+      <div class="card-image-wrap">
+        <img
+          src="${producto.portada}"
+          alt="${producto.nombre}"
+          class="img-loading"
+        >
       </div>
+      <p class="card-name">${producto.nombre}</p>
     `;
 
     fragment.appendChild(card);
@@ -92,29 +88,26 @@ function renderGrid(){
   grid.appendChild(fragment);
 
   // Quita el shimmer cuando cada foto de portada termina de cargar
-  grid.querySelectorAll('.card-front img').forEach(img => {
+  grid.querySelectorAll('.card-image-wrap img').forEach(img => {
     const markReady = () => {
       img.classList.remove('img-loading');
-      img.closest('.card-front').classList.add('img-ready');
+      img.closest('.card-image-wrap').classList.add('img-ready');
     };
     if(img.complete) markReady();
     else img.addEventListener('load', markReady);
   });
 
-  // Tap / click / teclado -> voltea la tarjeta
-  grid.querySelectorAll('.card-flip').forEach(flip => {
-    flip.addEventListener('click', () => toggleFlip(flip));
-    flip.addEventListener('keydown', (e) => {
+  // Tap / click / teclado -> abre el overlay con el detalle
+  grid.querySelectorAll('.card').forEach((card, index) => {
+    const producto = productos[index];
+    card.addEventListener('click', () => openOverlay(producto));
+    card.addEventListener('keydown', (e) => {
       if(e.key === 'Enter' || e.key === ' '){
         e.preventDefault();
-        toggleFlip(flip);
+        openOverlay(producto);
       }
     });
   });
-}
-
-function toggleFlip(flipEl){
-  flipEl.closest('.card').classList.toggle('is-flipped');
 }
 
 /* ============================================================
@@ -165,20 +158,13 @@ function initSearch(){
 }
 
 function goToProduct(producto){
-  const target = document.getElementById(`producto-${slugify(producto.nombre)}`);
-  if(!target) return;
-
   // Cierra el buscador
   document.getElementById('searchBar').classList.remove('is-open');
   document.getElementById('searchToggle').setAttribute('aria-expanded', 'false');
   document.getElementById('searchInput').value = '';
   document.getElementById('searchResults').innerHTML = '';
 
-  target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-  // Resalta brevemente la tarjeta encontrada
-  target.classList.add('is-highlighted');
-  setTimeout(() => target.classList.remove('is-highlighted'), 1400);
+  openOverlay(producto);
 }
 
 /* ============================================================
@@ -196,4 +182,121 @@ function initScrollTop(){
   fabTop.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+}
+
+/* ============================================================
+   5. OVERLAY DE DETALLE — flujo en 2 pasos
+   Paso 1: se abre mostrando la PORTADA + hint "toca para ver detalles"
+   Paso 2: al tocar la imagen, se revela la foto de DETALLE + WhatsApp + Yape
+   ============================================================ */
+
+let currentProducto = null;
+let overlayExpanded = false;
+
+function initOverlay(){
+  const overlay = document.getElementById('overlay');
+  const backdrop = document.getElementById('overlayBackdrop');
+  const closeBtn = document.getElementById('overlayClose');
+  const imageBtn = document.getElementById('overlayImageBtn');
+
+  backdrop.addEventListener('click', closeOverlay);
+  closeBtn.addEventListener('click', closeOverlay);
+  imageBtn.addEventListener('click', expandOverlay);
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && !overlay.hidden) closeOverlay();
+  });
+}
+
+function openOverlay(producto){
+  const overlay = document.getElementById('overlay');
+  const image = document.getElementById('overlayImage');
+  const title = document.getElementById('overlayTitle');
+  const hint = document.getElementById('overlayHint');
+  const details = document.getElementById('overlayDetails');
+
+  currentProducto = producto;
+  overlayExpanded = false;
+
+  // Paso 1: siempre arranca mostrando la portada, con el hint visible
+  // y los detalles (WhatsApp/Yape) ocultos.
+  image.src = producto.portada;
+  image.alt = producto.nombre;
+  title.textContent = producto.nombre;
+  hint.hidden = false;
+  details.hidden = true;
+
+  overlay.hidden = false;
+  document.body.style.overflow = 'hidden';
+  overlay.querySelector('.overlay-scroll').scrollTop = 0;
+}
+
+function expandOverlay(){
+  if(overlayExpanded || !currentProducto) return;
+  overlayExpanded = true;
+
+  const image = document.getElementById('overlayImage');
+  const hint = document.getElementById('overlayHint');
+  const details = document.getElementById('overlayDetails');
+  const detailSrc = currentProducto.detalle;
+  const detailAlt = `Detalle de ${currentProducto.nombre}, precio y beneficios`;
+
+  hint.hidden = true;
+
+  // Precarga en segundo plano y, apenas está lista (normalmente
+  // instantáneo, ya viene en caché), la mostramos directo. Sin
+  // pausas ni cambios de opacidad artificiales que generen la
+  // sensación de parpadeo/loop.
+  const preload = new Image();
+  preload.onload = () => {
+    image.src = detailSrc;
+    image.alt = detailAlt;
+  };
+  preload.onerror = () => {
+    image.src = detailSrc;
+    image.alt = detailAlt;
+  };
+  preload.src = detailSrc;
+
+  details.hidden = false;
+}
+
+function closeOverlay(){
+  const overlay = document.getElementById('overlay');
+  overlay.hidden = true;
+  document.body.style.overflow = '';
+  currentProducto = null;
+  overlayExpanded = false;
+}
+
+/* ============================================================
+   6. ZOOM DEL QR DE YAPE
+   ============================================================ */
+
+function initQrZoom(){
+  const qrBtn = document.getElementById('yapeQrBtn');
+  const qrZoom = document.getElementById('qrZoom');
+  const qrBackdrop = document.getElementById('qrZoomBackdrop');
+  if(!qrBtn || !qrZoom) return;
+
+  qrBtn.addEventListener('click', () => {
+    qrZoom.hidden = false;
+  });
+
+  qrBackdrop.addEventListener('click', () => {
+    qrZoom.hidden = true;
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && !qrZoom.hidden) qrZoom.hidden = true;
+  });
+}
+
+/* ============================================================
+   7. AÑO DINÁMICO DEL FOOTER
+   ============================================================ */
+
+function initFooterYear(){
+  const el = document.getElementById('footerYear');
+  if(el) el.textContent = new Date().getFullYear();
 }

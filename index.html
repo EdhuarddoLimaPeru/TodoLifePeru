@@ -69,8 +69,8 @@
 
   <!-- ===== INTRO ===== -->
   <section class="intro">
-    <h1>Elige, mira el detalle<br>y coordina al toque</h1>
-    <p>Toca cualquier producto para ver precio e información. Pedidos por WhatsApp.</p>
+    <h1>Bienvenido a TodoLifePerú</h1>
+    <p>Tu tienda de productos OMNILIFE — nutrición y belleza para cuidar tu bienestar todos los días. Elige tu producto, mira el detalle y coordina tu pedido en segundos.</p>
   </section>
 
   <!-- ===== GRID DE PRODUCTOS ===== -->
@@ -100,6 +100,93 @@
       <polyline points="5 12 12 5 19 12"></polyline>
     </svg>
   </button>
+
+  <!-- ===== OVERLAY DE DETALLE (centrado, flujo en 2 pasos) ===== -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle" hidden>
+    <div class="overlay-backdrop" id="overlayBackdrop"></div>
+
+    <div class="overlay-panel">
+      <button class="overlay-close" id="overlayClose" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19"></line>
+          <line x1="19" y1="5" x2="5" y2="19"></line>
+        </svg>
+      </button>
+
+      <div class="overlay-scroll">
+        <h2 class="overlay-title" id="overlayTitle"></h2>
+
+        <button class="overlay-image-wrap" id="overlayImageBtn" type="button" aria-label="Toca para ver precio y detalles">
+          <img id="overlayImage" src="" alt="">
+        </button>
+
+        <p class="overlay-hint" id="overlayHint">Toca la imagen para ver precio y detalles</p>
+
+        <div class="overlay-details" id="overlayDetails" hidden>
+          <a
+            class="btn-whatsapp"
+            id="overlayWhatsapp"
+            href="https://wa.me/51923898924"
+            target="_blank"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm5.77 14.16c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.81-.11-.42-.14-.95-.31-1.64-.6-2.9-1.25-4.79-4.17-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.26-.29.57-.36.76-.36h.55c.18 0 .42-.03.64.49.24.55.79 1.93.86 2.07.07.14.11.31.02.5-.09.19-.14.31-.27.47-.14.17-.29.37-.41.5-.14.14-.28.29-.12.57.16.28.71 1.18 1.53 1.91 1.05.94 1.94 1.24 2.22 1.38.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.14.26.09 1.63.77 1.9.91.28.14.46.21.53.33.07.12.07.68-.16 1.36Z"/>
+            </svg>
+            Contáctanos vía WhatsApp
+          </a>
+
+          <div class="yape-box">
+            <p class="yape-heading">Paga con Yape</p>
+            <div class="yape-row">
+              <button class="yape-qr" id="yapeQrBtn" type="button" aria-label="Ampliar código QR">
+                <img src="img/ui/yape-qr.jpg" alt="Código QR de Yape TodoLifePerú" id="yapeQr">
+              </button>
+              <span class="yape-zoom-hint">Toca el QR<br>para ampliarlo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ZOOM DEL QR YAPE ===== -->
+  <div class="qr-zoom" id="qrZoom" role="dialog" aria-modal="true" aria-label="Código QR ampliado" hidden>
+    <div class="qr-zoom-backdrop" id="qrZoomBackdrop"></div>
+    <div class="qr-zoom-panel">
+      <img src="img/ui/yape-qr.jpg" alt="Código QR de Yape TodoLifePerú ampliado">
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">Todo<strong>Life</strong><span class="brand-accent">Perú</span></span>
+      <p class="footer-tagline">Nutrición y belleza OMNILIFE, a un toque de distancia.</p>
+
+      <div class="footer-social">
+        <a href="#" class="social-btn" id="footerInstagram" aria-label="Instagram TodoLifePerú" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="4.5"></circle>
+            <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </a>
+        <a href="#" class="social-btn" id="footerTiktok" aria-label="TikTok TodoLifePerú" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M16.5 2h-3.2v13.4a2.9 2.9 0 1 1-2.1-2.8v-3.3a6.2 6.2 0 1 0 5.3 6.1V8.9a7.6 7.6 0 0 0 4.4 1.4V7.1a4.4 4.4 0 0 1-4.4-4.4Z"></path>
+          </svg>
+        </a>
+        <a href="https://wa.me/51923898924" class="social-btn" aria-label="WhatsApp TodoLifePerú" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.29-1.39a9.9 9.9 0 0 0 4.75 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2Zm5.77 14.16c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.81-.11-.42-.14-.95-.31-1.64-.6-2.9-1.25-4.79-4.17-4.94-4.37-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.26-.29.57-.36.76-.36h.55c.18 0 .42-.03.64.49.24.55.79 1.93.86 2.07.07.14.11.31.02.5-.09.19-.14.31-.27.47-.14.17-.29.37-.41.5-.14.14-.28.29-.12.57.16.28.71 1.18 1.53 1.91 1.05.94 1.94 1.24 2.22 1.38.28.14.44.12.6-.07.17-.19.71-.83.9-1.11.19-.28.38-.24.63-.14.26.09 1.63.77 1.9.91.28.14.46.21.53.33.07.12.07.68-.16 1.36Z"/>
+          </svg>
+        </a>
+      </div>
+
+      <p class="footer-copy">© <span id="footerYear"></span> TodoLifePerú. Todos los derechos reservados.</p>
+    </div>
+  </footer>
 
   <script src="data/productos.js" defer></script>
   <script src="js.js" defer></script>
