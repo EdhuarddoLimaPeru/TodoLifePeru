@@ -62,6 +62,17 @@ button{cursor:pointer}
 .intro h1{font-family:var(--font-display);font-size:clamp(1.25rem,5vw,1.75rem);line-height:1.25;margin:0 0 8px;font-weight:800}
 .intro p{margin:0;color:var(--ink-soft);font-size:.88rem;line-height:1.5}
 
+.game-promo{max-width:720px;margin:auto;padding:6px 18px 4px}
+.game-promo-card{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--purple),var(--purple-deep));border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);transition:transform .15s ease}
+.game-promo-card:active{transform:scale(.98)}
+.game-promo-card:hover{transform:translateY(-1px)}
+.game-promo-icon{font-size:1.7rem;flex-shrink:0;line-height:1}
+.game-promo-text{display:flex;flex-direction:column;min-width:0}
+.game-promo-eyebrow{font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--orange)}
+.game-promo-title{font-family:var(--font-display);font-size:.92rem;font-weight:700;line-height:1.3;margin-top:2px}
+.game-promo-sub{font-size:.76rem;color:rgba(255,255,255,.75);margin-top:2px}
+.game-promo-arrow{margin-left:auto;font-size:1.25rem;flex-shrink:0}
+
 .grid{max-width:720px;margin:auto;padding:18px 12px 110px;column-count:2;column-gap:var(--gap)}
 @media(min-width:640px){.grid{column-count:3}}
 @media(min-width:900px){.grid{max-width:980px;column-count:4}}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Memoria TodoLifePerú</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="topbar">
+      <p class="eyebrow">OMNILIFE - Tu tienda TodoLifePerú</p>
+      <h1>Memoria de Productos</h1>
+      <p class="subtitle">Encuentra la portada y el detalle de cada producto.</p>
+    </header>
+
+    <section class="scoreboard" aria-live="polite">
+      <div class="score-pill">
+        <span class="score-icon" aria-hidden="true">🧠</span>
+        <div class="score-text">
+          <span class="score-label">Oportunidades</span>
+          <span id="attemptsCount" class="score-value">4</span>
+        </div>
+      </div>
+      <div class="score-pill">
+        <span class="score-icon" aria-hidden="true">🎯</span>
+        <div class="score-text">
+          <span class="score-label">Parejas</span>
+          <span id="pairsCount" class="score-value">0 / 8</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="board-wrap">
+      <div class="game-board" id="gameBoard"></div>
+    </main>
+
+    <footer class="footnote">
+      <p>Toca 2 tarjetas para revelar la portada y el detalle del mismo producto.</p>
+      <p>💡 Tip: si se pone difícil, anota en papel qué viste y dónde.</p>
+    </footer>
+
+  </div>
+
+  <div class="zoom-overlay" id="zoomOverlay" aria-hidden="true">
+    <div class="zoom-image-wrap">
+      <img id="zoomImage" src="" alt="">
+    </div>
+  </div>
+
+  <div class="overlay" id="gameMessage" hidden>
+    <div class="message-card">
+      <h2 id="messageTitle"></h2>
+      <p id="messageText"></p>
+      <button id="restartBtn" type="button">Jugar de nuevo</button>
+    </div>
+  </div>
+
+  <script src="js.js" defer></script>
+</body>
+</html>
